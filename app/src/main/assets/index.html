@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171044"><title>یدکیشو</title>
+<style>
+:root{--bg:#0e0b25;--panel:#1b1740;--panel2:#242052;--purple:#8b5cf6;--blue:#398bff;--cyan:#54d5ff;--txt:#f7f5ff;--muted:#aaa5c9;--line:#393264;--green:#35d6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#30206c 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:20px 16px 36px}.brand{text-align:center;padding:24px 0 18px}.logo{width:88px;height:88px;border-radius:26px;margin:auto auto 12px;background:linear-gradient(145deg,#8c50f7,#1479ed);display:grid;place-items:center;box-shadow:0 12px 35px #5836bb66;font-size:43px}.brand h1{margin:0;font-size:28px;letter-spacing:-1px}.brand p{margin:8px 0;color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#211c4a,#171436);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0002}
+h2{font-size:19px;margin:4px 0 14px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+label{display:block;color:#c9c4e6;font-size:12px;margin:12px 0 6px}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #494276;background:#100d2b;color:white;font:inherit;outline:none}button{border:0;border-radius:13px;padding:14px 16px;font:inherit;font-weight:bold;cursor:pointer;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));width:100%;margin-top:12px}button.secondary{background:#30295e;border:1px solid #514782}button.green{background:linear-gradient(100deg,#168eaa,#23b994)}.row{display:flex;gap:10px}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.pill{font-size:11px;background:#30275e;color:#cfc4ff;padding:7px 10px;border-radius:20px}.tile{padding:18px;border:1px solid #51447f;border-radius:17px;background:linear-gradient(140deg,#2c225e,#1b1a48);margin:10px 0;cursor:pointer}.tile .emoji{font-size:30px}.tile h3{margin:10px 0 5px}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.price{color:#7edcff;font-weight:bold}.tag{display:inline-block;font-size:10px;padding:5px 8px;border-radius:20px;background:#263f70;color:#b8dcff;margin:3px}.hidden{display:none!important}.nav{display:flex;gap:8px;margin:14px 0}.nav button{margin:0;padding:11px 6px;font-size:12px}.notice{background:#153d4b;border:1px solid #21677a;padding:12px;border-radius:12px;font-size:12px;line-height:1.8;margin:10px 0}.danger{background:#4a233d;border:1px solid #7d3b68}.foot{text-align:center;color:#817ba7;font-size:10px;margin-top:24px}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><div class="logo">⚙️</div><h1>یدکیشو</h1><p>بازار هوشمند قطعات یدکی</p></header>
+<section id="auth" class="card">
+<h2 id="authTitle">خوش اومدی!</h2><p class="muted" id="authHint">برای شروع، یک حساب نمایشی بساز.</p>
+<label>نام کاربری</label><input id="username" autocomplete="username" placeholder="مثلاً ali_spare">
+<label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="حداقل ۴ کاراکتر">
+<label id="confirmLabel">تکرار رمز عبور</label><input id="confirm" type="password" placeholder="رمز را دوباره وارد کن">
+<button id="authBtn" onclick="authAction()">ساخت حساب نمایشی</button>
+<p class="muted" style="text-align:center">این نسخه آزمایشی است؛ اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p>
+</section>
+<section id="role" class="hidden">
+<div class="top"><span class="pill">سلام، <b id="hello"></b></span><button class="secondary" style="width:auto;margin:0;padding:8px 12px" onclick="logout()">خروج</button></div>
+<div class="card"><h2>امروز چه نقشی داری؟</h2><p class="muted">می‌توانی هر بار نقش متفاوتی انتخاب کنی.</p>
+<div class="tile" onclick="enter('buyer')"><div class="emoji">🔎</div><h3>جستجوی قطعه</h3><p class="muted">خریدار هستم و دنبال قطعه می‌گردم.</p></div>
+<div class="tile" onclick="enter('seller')"><div class="emoji">🧰</div><h3>تأمین قطعات</h3><p class="muted">فروشنده هستم و موجودی قطعاتم را عرضه می‌کنم.</p></div></div>
+</section>
+<section id="buyer" class="hidden">
+<div class="top"><span class="pill">نقش فعلی: خریدار</span><button class="secondary" style="width:auto;margin:0;padding:8px 12px" onclick="backRole()">تغییر نقش</button></div>
+<div class="card"><h2>ثبت درخواست قطعه</h2>
+<label>نام قطعه</label><input id="part" placeholder="مثلاً چراغ جلو پژو ۲۰۶">
+<div class="row"><div><label>تعداد</label><input id="qty" type="number" min="1" value="1"></div><div><label>قیمت پیشنهادی (تومان)</label><input id="offer" type="number" placeholder="مثلاً ۱۵۰۰۰۰۰"></div></div>
+<label>شهر</label><input id="city" placeholder="مثلاً تهران">
+<button onclick="addRequest()">ثبت درخواست نمایشی</button></div>
+<div class="card"><h2>درخواست‌های من</h2><div id="buyerRequests" class="muted">هنوز درخواستی ثبت نکرده‌ای.</div></div>
+</section>
+<section id="seller" class="hidden">
+<div class="top"><span class="pill">نقش فعلی: فروشنده</span><button class="secondary" style="width:auto;margin:0;padding:8px 12px" onclick="backRole()">تغییر نقش</button></div>
+<div class="card"><h2>درخواست‌های خرید اطراف</h2><p class="muted">در نسخه نمایشی، درخواست‌های ثبت‌شده روی همین دستگاه نمایش داده می‌شوند.</p><div id="sellerRequests"></div></div>
+<div class="card"><h2>ثبت موجودی نمایشی</h2><label>نام قطعه</label><input id="stockPart" placeholder="مثلاً آینه بغل سمند"><div class="row"><div><label>تعداد موجود</label><input id="stockQty" type="number" value="2"></div><div><label>قیمت مرجع</label><input id="stockPrice" type="number" placeholder="تومان"></div></div><button class="green" onclick="addStock()">ثبت موجودی</button><div id="stocks" class="muted"></div></div>
+</section>
+<div class="foot">یدکیشو · نسخه نمایشی آفلاین · اطلاعات فقط روی این دستگاه</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let users=JSON.parse(localStorage.getItem('yd_users')||'{}'), current=localStorage.getItem('yd_current')||'', requests=JSON.parse(localStorage.getItem('yd_requests')||'[]'), stocks=JSON.parse(localStorage.getItem('yd_stocks')||'[]'), isNew=true;
+function save(){localStorage.setItem('yd_users',JSON.stringify(users));localStorage.setItem('yd_requests',JSON.stringify(requests));localStorage.setItem('yd_stocks',JSON.stringify(stocks));}
+function show(id){['auth','role','buyer','seller'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function setupAuth(){isNew=!users[current];$('authTitle').textContent=isNew?'خوش اومدی!':'ورود به یدکیشو';$('authHint').textContent=isNew?'برای شروع، یک حساب نمایشی بساز.':'با حساب ذخیره‌شده وارد شو.';$('confirmLabel').classList.toggle('hidden',!isNew);$('confirm').classList.toggle('hidden',!isNew);$('authBtn').textContent=isNew?'ساخت حساب نمایشی':'ورود';show('auth');}
+function authAction(){let u=$('username').value.trim(),p=$('password').value;if(!u||p.length<4){alert('نام کاربری و رمز حداقل ۴ کاراکتری وارد کن.');return;}if(isNew){if(users[u]){alert('این نام کاربری قبلاً ثبت شده؛ وارد شو.');return;}if(p!==$('confirm').value){alert('تکرار رمز با رمز عبور یکسان نیست.');return;}users[u]={password:p};current=u;localStorage.setItem('yd_current',u);save();showRole();}else{if(!users[u]||users[u].password!==p){alert('نام کاربری یا رمز اشتباه است.');return;}current=u;localStorage.setItem('yd_current',u);showRole();}}
+function showRole(){if(!current||!users[current]){setupAuth();return;}$('hello').textContent=current;show('role');}
+function logout(){current='';localStorage.removeItem('yd_current');$('username').value='';$('password').value='';$('confirm').value='';setupAuth();}
+function enter(role){show(role);if(role==='buyer')renderBuyer();else renderSeller();}
+function backRole(){showRole();}
+function addRequest(){let part=$('part').value.trim(),qty=+$('qty').value,offer=+$('offer').value,city=$('city').value.trim();if(!part||qty<1||!offer||!city){alert('همه مشخصات درخواست را کامل کن.');return;}requests.unshift({id:Date.now(),user:current,part,qty,offer,city,status:'در انتظار پذیرش'});save();$('part').value='';renderBuyer();alert('درخواست نمایشی ثبت شد.');}
+function renderBuyer(){let mine=requests.filter(r=>r.user===current);$('buyerRequests').innerHTML=mine.length?mine.map(r=>`<div class="item"><b>${esc(r.part)}</b><div class="muted">${r.qty} عدد · ${esc(r.city)}</div><div class="price">${r.offer.toLocaleString('fa-IR')} تومان</div><span class="tag">${esc(r.status)}</span></div>`).join(''):'هنوز درخواستی ثبت نکرده‌ای.';}
+function renderSeller(){$('sellerRequests').innerHTML=requests.length?requests.map(r=>`<div class="item"><b>${esc(r.part)}</b><div class="muted">درخواست‌کننده: ${esc(r.user)} · ${r.qty} عدد · ${esc(r.city)}</div><div class="price">${r.offer.toLocaleString('fa-IR')} تومان</div><span class="tag">${esc(r.status)}</span>${r.status==='در انتظار پذیرش'?`<button class="green" onclick="acceptReq(${r.id})">پذیرش درخواست</button>`:''}</div>`).join(''):'درخواستی ثبت نشده است.';$('stocks').innerHTML=stocks.filter(s=>s.user===current).map(s=>`<div class="item">${esc(s.part)} · ${s.qty} عدد · ${s.price.toLocaleString('fa-IR')} تومان</div>`).join('')||'هنوز موجودی ثبت نکرده‌ای.';}
+function acceptReq(id){let r=requests.find(x=>x.id===id);if(r){r.status='پذیرفته‌شده توسط '+current;save();renderSeller();alert('درخواست در نسخه نمایشی پذیرفته شد.');}}
+function addStock(){let part=$('stockPart').value.trim(),qty=+$('stockQty').value,price=+$('stockPrice').value;if(!part||qty<1||!price){alert('مشخصات موجودی را کامل کن.');return;}stocks.unshift({user:current,part,qty,price});save();$('stockPart').value='';renderSeller();alert('موجودی نمایشی ثبت شد.');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+if(current&&users[current])showRole();else setupAuth();
+</script></body></html>
